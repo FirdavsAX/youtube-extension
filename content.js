@@ -8,6 +8,9 @@ const SEARCH_CLASS = 'yt-minimal-search';
 
 const MODE_CLASSES = [HOME_CLASS, WATCH_CLASS, SEARCH_CLASS];
 
+const HOME_VIDEO_LIMIT = 6;
+const HIDE_ATTR = 'data-yt-minimal-hide';
+
 /* =========================================================
    ROUTING
    ========================================================= */
@@ -61,24 +64,23 @@ function neutralizeChannelAnchor(anchor) {
   if (!(anchor instanceof HTMLAnchorElement)) return;
   if (!isChannelAnchor(anchor)) return;
 
-  if (anchor.dataset.ytMinimalChannelBlocked === 'true') {
-    return;
-  }
-
-  anchor.dataset.ytMinimalChannelBlocked = 'true';
-
   /*
-     Keep the visible channel name/avatar,
-     but remove the actual navigation target.
+     Keep the visible channel name/avatar, but remove the navigation
+     target. No "already processed" flag: YouTube recycles anchors and
+     may set a new href later, which must be neutralized again.
   */
   anchor.removeAttribute('href');
+  anchor.dataset.ytMinimalChannelBlocked = 'true';
 
   anchor.setAttribute('aria-disabled', 'true');
   anchor.setAttribute('tabindex', '-1');
+}
 
-  anchor.style.pointerEvents = 'none';
-  anchor.style.cursor = 'default';
-  anchor.style.textDecoration = 'none';
+function redirectChannelPage() {
+  if (!isChannelPath(location.pathname)) return false;
+
+  location.replace(location.origin + '/');
+  return true;
 }
 
 function neutralizeChannelLinks(root = document) {
@@ -155,11 +157,6 @@ function normalizeShortAnchor(anchor) {
 
   if (!replacement) return;
 
-  if (anchor.dataset.ytMinimalShortNormalized === 'true') {
-    return;
-  }
-
-  anchor.dataset.ytMinimalShortNormalized = 'true';
   anchor.href = replacement;
 }
 
@@ -177,6 +174,52 @@ function normalizeShortLinks(root = document) {
    INITIAL DOM CLEANUP
    ========================================================= */
 
+const AD_SELECTOR = [
+  'ytd-ad-slot-renderer',
+  'ytd-in-feed-ad-layout-renderer',
+  'ytd-display-ad-renderer',
+  'ytd-promoted-sparkles-web-renderer',
+  'ytd-banner-promo-renderer',
+].join(',');
+
+const SHORT_ITEM_SELECTOR = [
+  'ytm-shorts-lockup-view-model',
+  'ytm-shorts-lockup-view-model-v2',
+  'ytd-reel-item-renderer',
+].join(',');
+
+/*
+   Structure-independent "first N videos" limiter. Works whether items are
+   direct children of the grid or wrapped in ytd-rich-grid-row, and
+   does not count ads or Shorts toward the limit.
+*/
+function limitHomeVideos() {
+  if (!isHomePage()) return;
+
+  const items = document.querySelectorAll(
+    'ytd-rich-grid-renderer ytd-rich-item-renderer',
+  );
+
+  let shown = 0;
+
+  for (const item of items) {
+    let hide = true;
+
+    if (!item.querySelector(AD_SELECTOR) && !item.querySelector(SHORT_ITEM_SELECTOR)) {
+      if (shown < HOME_VIDEO_LIMIT) {
+        shown += 1;
+        hide = false;
+      }
+    }
+
+    if (hide) {
+      if (item.getAttribute(HIDE_ATTR) !== 'true') item.setAttribute(HIDE_ATTR, 'true');
+    } else if (item.hasAttribute(HIDE_ATTR)) {
+      item.removeAttribute(HIDE_ATTR);
+    }
+  }
+}
+
 function processMinimalDom(root = document) {
   if (root instanceof HTMLAnchorElement) {
     neutralizeChannelAnchor(root);
@@ -185,6 +228,7 @@ function processMinimalDom(root = document) {
 
   neutralizeChannelLinks(root);
   normalizeShortLinks(root);
+  limitHomeVideos();
 }
 
 /* =========================================================
@@ -215,13 +259,17 @@ function installStyles() {
       text-decoration: none !important;
     }
 
-    a[data-yt-minimal-channel-blocked="true"] {
+    a[data-yt-minimal-channel-blocked="true"],
+    a[data-yt-minimal-channel-blocked="true"] * {
       pointer-events: none !important;
       cursor: default !important;
       text-decoration: none !important;
     }
 
-    html.${HOME_CLASS} ytd-reel-shelf-renderer,
+    ytd-rich-shelf-renderer[is-shorts],
+    ytm-shorts-lockup-view-model,
+    ytm-shorts-lockup-view-model-v2,
+    html.${SEARCH_CLASS} ytd-channel-renderer,
     html.${HOME_CLASS} ytd-shorts,
     html.${HOME_CLASS} ytd-shorts-shelf-renderer,
     html.${HOME_CLASS} ytd-guide-entry-renderer:has(a[href*="/shorts/"]),
@@ -257,8 +305,19 @@ function installStyles() {
        HOME PAGE
        ========================================================= */
 
-    html.${HOME_CLASS} ytd-rich-grid-renderer #contents > ytd-rich-item-renderer:nth-of-type(n + 7) {
+    html.${HOME_CLASS} ytd-rich-item-renderer[${HIDE_ATTR}="true"],
+    html.${HOME_CLASS} ytd-ad-slot-renderer,
+    html.${HOME_CLASS} ytd-display-ad-renderer,
+    html.${HOME_CLASS} ytd-statement-banner-renderer,
+    html.${HOME_CLASS} ytd-brand-video-singleton-renderer,
+    html.${HOME_CLASS} ytd-banner-promo-renderer,
+    html.${HOME_CLASS} #masthead-ad {
       display: none !important;
+    }
+
+    html.${HOME_CLASS} ytd-rich-grid-row,
+    html.${HOME_CLASS} ytd-rich-grid-row #contents {
+      display: contents !important;
     }
 
     html.${HOME_CLASS} ytd-rich-section-renderer,
@@ -284,7 +343,7 @@ function installStyles() {
       overscroll-behavior-x: none !important;
     }
 
-    html.${HOME_CLASS} ytd-rich-grid-renderer #contents {
+    html.${HOME_CLASS} ytd-rich-grid-renderer #contents.ytd-rich-grid-renderer {
       display: grid !important;
       grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
       gap: 28px 18px !important;
@@ -294,7 +353,7 @@ function installStyles() {
       max-width: none !important;
     }
 
-    html.${HOME_CLASS} ytd-rich-grid-renderer #contents > ytd-rich-item-renderer {
+    html.${HOME_CLASS} ytd-rich-grid-renderer ytd-rich-item-renderer {
       width: auto !important;
       min-width: 0 !important;
       margin: 0 !important;
@@ -303,7 +362,7 @@ function installStyles() {
     }
 
     html.${HOME_CLASS} ytd-rich-grid-renderer,
-    html.${HOME_CLASS} ytd-rich-grid-renderer #contents,
+    html.${HOME_CLASS} ytd-rich-grid-renderer #contents.ytd-rich-grid-renderer,
     html.${HOME_CLASS} ytd-rich-grid-renderer ytd-rich-item-renderer {
       max-height: none !important;
     }
@@ -337,6 +396,9 @@ function installStyles() {
     html.${HOME_CLASS} ytd-rich-item-renderer #menu,
     html.${HOME_CLASS} ytd-rich-item-renderer ytd-menu-renderer,
     html.${HOME_CLASS} ytd-rich-item-renderer #button-container,
+    html.${HOME_CLASS} ytd-rich-item-renderer yt-content-metadata-view-model,
+    html.${HOME_CLASS} ytd-rich-item-renderer yt-decorated-avatar-view-model,
+    html.${HOME_CLASS} ytd-rich-item-renderer .yt-lockup-metadata-view-model-wiz__menu-button,
     html.${HOME_CLASS} ytd-rich-item-renderer button[aria-label*="Follow" i],
     html.${HOME_CLASS} ytd-rich-item-renderer button[aria-label*="Subscribe" i] {
       display: none !important;
@@ -356,13 +418,13 @@ function installStyles() {
     }
 
     @media (max-width: 900px) {
-      html.${HOME_CLASS} ytd-rich-grid-renderer #contents {
+      html.${HOME_CLASS} ytd-rich-grid-renderer #contents.ytd-rich-grid-renderer {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       }
     }
 
     @media (max-width: 600px) {
-      html.${HOME_CLASS} ytd-rich-grid-renderer #contents {
+      html.${HOME_CLASS} ytd-rich-grid-renderer #contents.ytd-rich-grid-renderer {
         grid-template-columns: 1fr !important;
         gap: 20px !important;
         padding: 12px 12px 32px !important;
@@ -376,6 +438,14 @@ function installStyles() {
     html.${WATCH_CLASS} ytd-watch-flexy #secondary,
     html.${WATCH_CLASS} ytd-watch-flexy #related,
     html.${WATCH_CLASS} ytd-watch-flexy ytd-watch-next-secondary-results-renderer {
+      display: none !important;
+    }
+
+    html.${WATCH_CLASS} .ytp-endscreen-content,
+    html.${WATCH_CLASS} .ytp-ce-element,
+    html.${WATCH_CLASS} .ytp-suggestion-set,
+    html.${WATCH_CLASS} .ytp-videowall-still,
+    html.${WATCH_CLASS} .ytp-pause-overlay {
       display: none !important;
     }
 
@@ -477,9 +547,12 @@ function initializeNavigation() {
   window.addEventListener(
     'yt-navigate-start',
     () => {
-      for (const className of MODE_CLASSES) {
-        document.documentElement.classList.remove(className);
-      }
+      /*
+         Don't strip mode classes here: it flashes the unrestricted UI.
+         Only guard against Shorts/channel targets, then wait for finish.
+      */
+      redirectDirectShortsPage();
+      redirectChannelPage();
     },
     { passive: true },
   );
@@ -487,6 +560,7 @@ function initializeNavigation() {
   window.addEventListener(
     'yt-navigate-finish',
     () => {
+      if (redirectDirectShortsPage() || redirectChannelPage()) return;
       updatePageState();
       processMinimalDom();
     },
@@ -496,6 +570,7 @@ function initializeNavigation() {
   window.addEventListener(
     'popstate',
     () => {
+      if (redirectDirectShortsPage() || redirectChannelPage()) return;
       updatePageState();
       processMinimalDom();
     },
@@ -507,64 +582,46 @@ function initializeNavigation() {
    CLICK GUARD
    ========================================================= */
 
+function findAnchor(event) {
+  for (const node of event.composedPath()) {
+    if (node instanceof HTMLAnchorElement && node.hasAttribute('href')) {
+      return node;
+    }
+  }
+
+  return null;
+}
+
+function guardNavigation(event) {
+  const anchor = findAnchor(event);
+
+  if (!anchor) return;
+
+  if (isChannelAnchor(anchor)) {
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+    return;
+  }
+
+  const replacement = shortUrlToWatchUrl(anchor.href);
+
+  if (replacement) {
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+
+    if (event.type === 'auxclick' || event.ctrlKey || event.metaKey || event.shiftKey) {
+      window.open(replacement, '_blank', 'noopener');
+    } else {
+      location.href = replacement;
+    }
+  }
+}
+
 function initializeNavigationGuards() {
-  document.addEventListener(
-    'click',
-    (event) => {
-      const anchor =
-        event.target instanceof Element
-          ? event.target.closest('a[href]')
-          : null;
-
-      if (!anchor) return;
-
-      if (isChannelAnchor(anchor)) {
-        event.preventDefault();
-        event.stopPropagation();
-        event.stopImmediatePropagation();
-        return;
-      }
-
-      const replacement = shortUrlToWatchUrl(anchor.href);
-
-      if (replacement) {
-        event.preventDefault();
-        event.stopPropagation();
-        event.stopImmediatePropagation();
-        location.href = replacement;
-      }
-    },
-    true,
-  );
-
-  document.addEventListener(
-    'auxclick',
-    (event) => {
-      const anchor =
-        event.target instanceof Element
-          ? event.target.closest('a[href]')
-          : null;
-
-      if (!anchor) return;
-
-      if (isChannelAnchor(anchor)) {
-        event.preventDefault();
-        event.stopPropagation();
-        event.stopImmediatePropagation();
-        return;
-      }
-
-      const replacement = shortUrlToWatchUrl(anchor.href);
-
-      if (replacement) {
-        event.preventDefault();
-        event.stopPropagation();
-        event.stopImmediatePropagation();
-        location.href = replacement;
-      }
-    },
-    true,
-  );
+  document.addEventListener('click', guardNavigation, true);
+  document.addEventListener('auxclick', guardNavigation, true);
 }
 
 /* =========================================================
@@ -572,21 +629,48 @@ function initializeNavigationGuards() {
    ========================================================= */
 
 function initializeObserver() {
+  const pending = new Set();
+  let scheduled = false;
+
+  function flush() {
+    scheduled = false;
+
+    const nodes = [...pending];
+    pending.clear();
+
+    for (const node of nodes) {
+      if (node.isConnected) processMinimalDom(node);
+    }
+
+    limitHomeVideos();
+  }
+
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(flush);
+  }
+
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
-      for (const node of mutation.addedNodes) {
-        if (!(node instanceof Element)) {
-          continue;
-        }
+      if (mutation.type === 'attributes') {
+        if (mutation.target instanceof Element) pending.add(mutation.target);
+        continue;
+      }
 
-        processMinimalDom(node);
+      for (const node of mutation.addedNodes) {
+        if (node instanceof Element) pending.add(node);
       }
     }
+
+    if (pending.size) schedule();
   });
 
   observer.observe(document.documentElement, {
     childList: true,
     subtree: true,
+    attributes: true,
+    attributeFilter: ['href'],
   });
 }
 
@@ -595,7 +679,7 @@ function initializeObserver() {
    ========================================================= */
 
 function initialize() {
-  if (redirectDirectShortsPage()) {
+  if (redirectDirectShortsPage() || redirectChannelPage()) {
     return;
   }
 
