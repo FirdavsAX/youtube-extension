@@ -48,6 +48,42 @@ function limitHomeVideos() {
   }
 }
 
+/*
+   Card "⋮" menu: keep only the recommendation controls
+   ("Not interested", "Don't recommend channel"), hide the rest.
+*/
+const MENU_ITEM_SELECTOR = [
+  'ytd-menu-service-item-renderer',
+  'ytd-menu-navigation-item-renderer',
+  'yt-list-item-view-model',
+].join(',');
+
+const KEEP_MENU_TEXT = /not interested|don.?t recommend|do not recommend|recommend channel/i;
+
+function filterMenuItem(item) {
+  const keep = !isHomePage() || KEEP_MENU_TEXT.test(item.textContent || '');
+
+  if (keep) {
+    item.removeAttribute('data-yt-minimal-menu-hide');
+  } else {
+    item.setAttribute('data-yt-minimal-menu-hide', 'true');
+  }
+}
+
+function filterRecommendationMenu(root = document) {
+  if (root instanceof Element && root.matches(MENU_ITEM_SELECTOR)) {
+    filterMenuItem(root);
+  }
+
+  if (!root.querySelectorAll) return;
+
+  for (const item of root.querySelectorAll(
+    `ytd-popup-container ${MENU_ITEM_SELECTOR.split(',').join(', ytd-popup-container ')}`,
+  )) {
+    filterMenuItem(item);
+  }
+}
+
 function processMinimalDom(root = document) {
   if (root instanceof HTMLAnchorElement) {
     neutralizeChannelAnchor(root);
@@ -57,4 +93,5 @@ function processMinimalDom(root = document) {
   neutralizeChannelLinks(root);
   normalizeShortLinks(root);
   limitHomeVideos();
+  filterRecommendationMenu(root);
 }

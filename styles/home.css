@@ -87,12 +87,8 @@ html.yt-minimal-home ytd-rich-item-renderer .ytd-video-meta-block,
 html.yt-minimal-home ytd-rich-item-renderer #channel-avatar,
 html.yt-minimal-home ytd-rich-item-renderer #avatar-link,
 html.yt-minimal-home ytd-rich-item-renderer #channel-name,
-html.yt-minimal-home ytd-rich-item-renderer #menu,
-html.yt-minimal-home ytd-rich-item-renderer ytd-menu-renderer,
-html.yt-minimal-home ytd-rich-item-renderer #button-container,
 html.yt-minimal-home ytd-rich-item-renderer yt-content-metadata-view-model,
 html.yt-minimal-home ytd-rich-item-renderer yt-decorated-avatar-view-model,
-html.yt-minimal-home ytd-rich-item-renderer .yt-lockup-metadata-view-model-wiz__menu-button,
 html.yt-minimal-home ytd-rich-item-renderer button[aria-label*="Follow" i],
 html.yt-minimal-home ytd-rich-item-renderer button[aria-label*="Subscribe" i] {
   display: none !important;
@@ -194,11 +190,21 @@ html.yt-minimal-home ytd-rich-item-renderer yt-collection-thumbnail-view-model,
 html.yt-minimal-home ytd-rich-item-renderer .yt-lockup-metadata-view-model-wiz__avatar,
 html.yt-minimal-home ytd-rich-item-renderer a.yt-lockup-metadata-view-model-wiz__avatar,
 html.yt-minimal-home ytd-rich-item-renderer .yt-lockup-metadata-view-model-wiz__metadata .yt-content-metadata-view-model-wiz,
-html.yt-minimal-home ytd-rich-item-renderer .yt-lockup-metadata-view-model-wiz__menu-button,
 html.yt-minimal-home ytd-rich-item-renderer yt-content-metadata-view-model,
 html.yt-minimal-home ytd-rich-item-renderer yt-avatar-shape,
-html.yt-minimal-home ytd-rich-item-renderer yt-decorated-avatar-view-model,
+html.yt-minimal-home ytd-rich-item-renderer yt-decorated-avatar-view-model {
+  display: none !important;
+}
+
+
+/* --- RECOMMENDATION CONTROLS: keep the card menu (Not interested / Don't recommend channel) --- */
+html.yt-minimal-home ytd-rich-item-renderer #menu,
 html.yt-minimal-home ytd-rich-item-renderer ytd-menu-renderer,
-html.yt-minimal-home ytd-rich-item-renderer button-view-model {
+html.yt-minimal-home ytd-rich-item-renderer .yt-lockup-metadata-view-model-wiz__menu-button {
+  display: block !important;
+}
+
+/* Menu entries that are not recommendation controls (hidden by dom.js) */
+[data-yt-minimal-menu-hide="true"] {
   display: none !important;
 }

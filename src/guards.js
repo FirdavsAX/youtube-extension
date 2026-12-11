@@ -39,7 +39,19 @@ function guardNavigation(event) {
   }
 }
 
+/*
+   YouTube recycles the popup menu and rewrites its items in place, which
+   the observer cannot see. Re-filter shortly after any click on home.
+*/
+function refilterMenuAfterClick() {
+  if (!isHomePage()) return;
+
+  setTimeout(filterRecommendationMenu, 120);
+  setTimeout(filterRecommendationMenu, 400);
+}
+
 function initializeNavigationGuards() {
+  document.addEventListener('click', refilterMenuAfterClick, true);
   document.addEventListener('click', guardNavigation, true);
   document.addEventListener('auxclick', guardNavigation, true);
 }
