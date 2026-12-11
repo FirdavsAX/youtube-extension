@@ -1,0 +1,68 @@
+/* COMMON */
+html.yt-minimal-home ytd-rich-item-renderer #channel-name a,
+html.yt-minimal-home ytd-rich-item-renderer #channel-avatar,
+html.yt-minimal-home ytd-rich-item-renderer #avatar-link,
+html.yt-minimal-watch ytd-video-owner-renderer #channel-name a,
+html.yt-minimal-watch ytd-video-owner-renderer #avatar,
+html.yt-minimal-watch ytd-video-owner-renderer > a,
+html.yt-minimal-search ytd-video-renderer #channel-name a,
+html.yt-minimal-search ytd-video-renderer ytd-channel-name a {
+  pointer-events: none !important;
+  cursor: default !important;
+  text-decoration: none !important;
+}
+
+a[data-yt-minimal-channel-blocked="true"],
+a[data-yt-minimal-channel-blocked="true"] * {
+  pointer-events: none !important;
+  cursor: default !important;
+  text-decoration: none !important;
+}
+
+ytd-rich-shelf-renderer[is-shorts],
+ytm-shorts-lockup-view-model,
+ytm-shorts-lockup-view-model-v2,
+html.yt-minimal-search ytd-channel-renderer,
+html.yt-minimal-home ytd-shorts,
+html.yt-minimal-home ytd-shorts-shelf-renderer,
+html.yt-minimal-home ytd-guide-entry-renderer:has(a[href*="/shorts/"]),
+html.yt-minimal-home ytd-chip-cloud-chip-renderer:has(a[href*="/shorts/"]),
+html.yt-minimal-search ytd-reel-shelf-renderer,
+html.yt-minimal-search ytd-shorts,
+html.yt-minimal-search ytd-shorts-shelf-renderer,
+html.yt-minimal-search ytd-guide-entry-renderer:has(a[href*="/shorts/"]),
+html.yt-minimal-search ytd-chip-cloud-chip-renderer:has(a[href*="/shorts/"]) {
+  display: none !important;
+}
+
+
+/* SHARED MINIMAL HEADER */
+#guide-button,
+ytd-logo,
+#logo,
+#voice-search-button,
+ytd-create-button,
+#notification-button,
+ytd-notification-topbar-button-renderer,
+ytd-masthead #buttons ytd-button-renderer:has(button[aria-label*="Create" i]),
+ytd-masthead #buttons ytd-topbar-menu-button-renderer:has(button[aria-label*="Create" i]),
+ytd-masthead #buttons yt-button-view-model:has(button[aria-label*="Create" i]),
+ytd-masthead #buttons ytd-topbar-menu-button-renderer:has(button[aria-label*="Notification" i]),
+ytd-masthead #buttons yt-button-view-model:has(button[aria-label*="Notification" i]) {
+  display: none !important;
+}
+
+
+/* --- HEADER: keep only the search box --- */
+ytd-masthead #end,
+ytd-masthead #buttons,
+ytd-masthead #country-code,
+ytd-masthead ytd-topbar-menu-button-renderer,
+ytd-masthead #start {
+  display: none !important;
+}
+
+ytd-masthead #center {
+  margin: 0 auto !important;
+  flex: 0 1 640px !important;
+}

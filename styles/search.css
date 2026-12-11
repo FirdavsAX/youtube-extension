@@ -1,0 +1,49 @@
+/* SEARCH PAGE */
+html.yt-minimal-search ytd-guide-renderer,
+html.yt-minimal-search ytd-mini-guide-renderer {
+  display: none !important;
+}
+
+html.yt-minimal-search ytd-page-manager {
+  margin-left: 0 !important;
+}
+
+
+/* --- SEARCH: centered single column, title + thumbnail only --- */
+html.yt-minimal-search ytd-search ytd-two-column-search-results-renderer,
+html.yt-minimal-search ytd-search #primary {
+  margin: 0 auto !important;
+  max-width: 1000px !important;
+  padding: 0 16px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html.yt-minimal-search ytd-search #secondary,
+html.yt-minimal-search ytd-search-sub-menu-renderer,
+html.yt-minimal-search ytd-search-header-renderer,
+html.yt-minimal-search ytd-shelf-renderer,
+html.yt-minimal-search ytd-horizontal-card-list-renderer,
+html.yt-minimal-search ytd-playlist-renderer,
+html.yt-minimal-search ytd-radio-renderer,
+html.yt-minimal-search ytd-ad-slot-renderer,
+html.yt-minimal-search ytd-promoted-sparkles-web-renderer,
+html.yt-minimal-search ytd-search-pyv-renderer {
+  display: none !important;
+}
+
+html.yt-minimal-search ytd-video-renderer ytd-channel-name,
+html.yt-minimal-search ytd-video-renderer #channel-info,
+html.yt-minimal-search ytd-video-renderer #channel-thumbnail,
+html.yt-minimal-search ytd-video-renderer .channel-avatar,
+html.yt-minimal-search ytd-video-renderer #metadata-line,
+html.yt-minimal-search ytd-video-renderer #badges,
+html.yt-minimal-search ytd-video-renderer ytd-badge-supported-renderer,
+html.yt-minimal-search ytd-video-renderer .metadata-snippet-container,
+html.yt-minimal-search ytd-video-renderer ytd-menu-renderer,
+html.yt-minimal-search ytd-video-renderer #channel-name,
+html.yt-minimal-search ytd-video-renderer ytd-thumbnail-overlay-toggle-button-renderer,
+html.yt-minimal-search ytd-video-renderer ytd-thumbnail-overlay-now-playing-renderer,
+html.yt-minimal-search ytd-video-renderer #mouseover-overlay {
+  display: none !important;
+}

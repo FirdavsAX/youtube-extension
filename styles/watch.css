@@ -1,0 +1,115 @@
+/* WATCH PAGE */
+html.yt-minimal-watch ytd-watch-flexy #secondary,
+html.yt-minimal-watch ytd-watch-flexy #related,
+html.yt-minimal-watch ytd-watch-flexy ytd-watch-next-secondary-results-renderer {
+  display: none !important;
+}
+
+html.yt-minimal-watch .ytp-endscreen-content,
+html.yt-minimal-watch .ytp-ce-element,
+html.yt-minimal-watch .ytp-suggestion-set,
+html.yt-minimal-watch .ytp-videowall-still,
+html.yt-minimal-watch .ytp-pause-overlay {
+  display: none !important;
+}
+
+html.yt-minimal-watch #comments,
+html.yt-minimal-watch ytd-comments {
+  display: none !important;
+}
+
+html.yt-minimal-watch ytd-watch-flexy[is-two-columns] #primary {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+html.yt-minimal-watch ytd-watch-info-text #info,
+html.yt-minimal-watch ytd-watch-info-text #view-count,
+html.yt-minimal-watch ytd-watch-info-text #date-text,
+html.yt-minimal-watch ytd-video-view-count-renderer {
+  display: none !important;
+}
+
+html.yt-minimal-watch segmented-like-dislike-button-view-model,
+html.yt-minimal-watch ytd-segmented-like-dislike-button-renderer,
+html.yt-minimal-watch like-button-view-model,
+html.yt-minimal-watch dislike-button-view-model,
+html.yt-minimal-watch ytd-watch-metadata button[aria-label*="Ask" i],
+html.yt-minimal-watch ytd-watch-metadata yt-button-view-model:has(button[aria-label*="Ask" i]),
+html.yt-minimal-watch ytd-watch-metadata ytd-button-renderer:has(button[aria-label*="Ask" i]),
+html.yt-minimal-watch ytd-watch-metadata button[aria-label*="Save" i],
+html.yt-minimal-watch ytd-watch-metadata button[title*="Save" i],
+html.yt-minimal-watch ytd-watch-metadata yt-button-view-model:has(button[aria-label*="Save" i]),
+html.yt-minimal-watch ytd-watch-metadata ytd-button-renderer:has(button[aria-label*="Save" i]),
+html.yt-minimal-watch ytd-watch-metadata button[aria-label*="Follow" i],
+html.yt-minimal-watch ytd-watch-metadata yt-button-view-model:has(button[aria-label*="Follow" i]),
+html.yt-minimal-watch ytd-watch-metadata ytd-button-renderer:has(button[aria-label*="Follow" i]) {
+  display: none !important;
+}
+
+html.yt-minimal-watch ytd-video-owner-renderer #channel-name a,
+html.yt-minimal-watch ytd-video-owner-renderer #avatar,
+html.yt-minimal-watch ytd-video-owner-renderer > a,
+html.yt-minimal-watch ytd-video-owner-renderer a.yt-simple-endpoint {
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+html.yt-minimal-watch ytd-video-owner-renderer button[aria-label*="Go to channel" i],
+html.yt-minimal-watch ytd-watch-metadata button[aria-label*="Go to channel" i],
+html.yt-minimal-watch ytd-watch-metadata button[title*="Go to channel" i],
+html.yt-minimal-watch ytd-video-owner-renderer yt-button-view-model:has(button[aria-label*="Go to channel" i]) {
+  display: none !important;
+}
+
+
+/* --- WATCH: just player + title --- */
+html.yt-minimal-watch ytd-watch-metadata #owner,
+html.yt-minimal-watch ytd-watch-metadata #description,
+html.yt-minimal-watch ytd-watch-metadata ytd-text-inline-expander,
+html.yt-minimal-watch ytd-watch-metadata #description-inline-expander,
+html.yt-minimal-watch ytd-watch-metadata #below-the-player,
+html.yt-minimal-watch ytd-video-owner-renderer,
+html.yt-minimal-watch ytd-subscribe-button-renderer,
+html.yt-minimal-watch ytd-merch-shelf-renderer,
+html.yt-minimal-watch ytd-engagement-panel-section-list-renderer,
+html.yt-minimal-watch ytd-watch-flexy #chat,
+html.yt-minimal-watch ytd-watch-flexy #panels,
+html.yt-minimal-watch ytd-watch-flexy #playlist,
+html.yt-minimal-watch #donation-shelf,
+html.yt-minimal-watch ytd-info-panel-container-renderer,
+html.yt-minimal-watch ytd-watch-metadata ytd-badge-supported-renderer,
+html.yt-minimal-watch ytd-watch-metadata #info-container,
+html.yt-minimal-watch ytd-watch-metadata .ytd-watch-metadata[class*="badge"],
+html.yt-minimal-watch .ytp-ce-channel,
+html.yt-minimal-watch .ytp-title-channel,
+html.yt-minimal-watch .ytp-chrome-top-buttons,
+html.yt-minimal-watch .ytp-watermark,
+html.yt-minimal-watch .iv-branding,
+html.yt-minimal-watch .ytp-cards-button {
+  display: none !important;
+}
+
+html.yt-minimal-watch ytd-watch-flexy #primary-inner,
+html.yt-minimal-watch ytd-watch-flexy #primary {
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+}
+
+html.yt-minimal-watch ytd-watch-metadata {
+  margin-top: 12px !important;
+}
+
+/* --- SHARE ONLY: keep the actions row, hide every button except Share --- */
+html.yt-minimal-watch ytd-watch-metadata #actions {
+  display: flex !important;
+}
+
+html.yt-minimal-watch ytd-watch-metadata #actions #top-level-buttons-computed > *:not(:has(button[aria-label*="Share" i], button[title*="Share" i])),
+html.yt-minimal-watch ytd-watch-metadata #actions ytd-menu-renderer #flexible-item-buttons,
+html.yt-minimal-watch ytd-watch-metadata #actions ytd-menu-renderer > yt-button-shape,
+html.yt-minimal-watch ytd-watch-metadata #actions ytd-menu-renderer #button-shape,
+html.yt-minimal-watch ytd-watch-metadata #actions ytd-download-button-renderer,
+html.yt-minimal-watch ytd-watch-metadata #actions yt-button-view-model:not(:has(button[aria-label*="Share" i], button[title*="Share" i])) {
+  display: none !important;
+}

@@ -1,0 +1,204 @@
+/* HOME PAGE */
+html.yt-minimal-home ytd-rich-item-renderer[data-yt-minimal-hide="true"],
+html.yt-minimal-home ytd-ad-slot-renderer,
+html.yt-minimal-home ytd-display-ad-renderer,
+html.yt-minimal-home ytd-statement-banner-renderer,
+html.yt-minimal-home ytd-brand-video-singleton-renderer,
+html.yt-minimal-home ytd-banner-promo-renderer,
+html.yt-minimal-home #masthead-ad {
+  display: none !important;
+}
+
+html.yt-minimal-home ytd-rich-grid-row,
+html.yt-minimal-home ytd-rich-grid-row #contents {
+  display: contents !important;
+}
+
+html.yt-minimal-home ytd-rich-section-renderer,
+html.yt-minimal-home ytd-reel-shelf-renderer,
+html.yt-minimal-home ytd-feed-filter-chip-bar-renderer,
+html.yt-minimal-home ytd-continuation-item-renderer {
+  display: none !important;
+}
+
+html.yt-minimal-home ytd-guide-renderer,
+html.yt-minimal-home ytd-mini-guide-renderer {
+  display: none !important;
+}
+
+html.yt-minimal-home ytd-page-manager {
+  margin-left: 0 !important;
+}
+
+html.yt-minimal-home,
+html.yt-minimal-home body {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-x: none !important;
+}
+
+html.yt-minimal-home ytd-rich-grid-renderer #contents.ytd-rich-grid-renderer {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 28px 18px !important;
+  padding: 18px 24px 40px !important;
+  align-items: start !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+html.yt-minimal-home ytd-rich-grid-renderer ytd-rich-item-renderer {
+  width: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+html.yt-minimal-home ytd-rich-grid-renderer,
+html.yt-minimal-home ytd-rich-grid-renderer #contents.ytd-rich-grid-renderer,
+html.yt-minimal-home ytd-rich-grid-renderer ytd-rich-item-renderer {
+  max-height: none !important;
+}
+
+html.yt-minimal-home ytd-rich-item-renderer #video-title,
+html.yt-minimal-home ytd-rich-item-renderer #video-title-link {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  overflow: hidden !important;
+  line-height: 1.35 !important;
+  max-height: 2.7em !important;
+  white-space: normal !important;
+}
+
+html.yt-minimal-home ytd-rich-item-renderer ytd-thumbnail {
+  display: block !important;
+  overflow: hidden !important;
+  border-radius: 10px !important;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+}
+
+html.yt-minimal-home ytd-rich-item-renderer #metadata-line,
+html.yt-minimal-home ytd-rich-item-renderer #video-meta-block #metadata-line,
+html.yt-minimal-home ytd-rich-item-renderer #video-info,
+html.yt-minimal-home ytd-rich-item-renderer .ytd-video-meta-block,
+html.yt-minimal-home ytd-rich-item-renderer #channel-avatar,
+html.yt-minimal-home ytd-rich-item-renderer #avatar-link,
+html.yt-minimal-home ytd-rich-item-renderer #channel-name,
+html.yt-minimal-home ytd-rich-item-renderer #menu,
+html.yt-minimal-home ytd-rich-item-renderer ytd-menu-renderer,
+html.yt-minimal-home ytd-rich-item-renderer #button-container,
+html.yt-minimal-home ytd-rich-item-renderer yt-content-metadata-view-model,
+html.yt-minimal-home ytd-rich-item-renderer yt-decorated-avatar-view-model,
+html.yt-minimal-home ytd-rich-item-renderer .yt-lockup-metadata-view-model-wiz__menu-button,
+html.yt-minimal-home ytd-rich-item-renderer button[aria-label*="Follow" i],
+html.yt-minimal-home ytd-rich-item-renderer button[aria-label*="Subscribe" i] {
+  display: none !important;
+}
+
+html.yt-minimal-home ytd-rich-item-renderer #details {
+  padding-top: 8px !important;
+}
+
+html.yt-minimal-home ytd-rich-item-renderer #channel-name {
+  margin-top: 6px !important;
+}
+
+html.yt-minimal-home ytd-rich-item-renderer {
+  contain: layout paint !important;
+  transition: opacity 120ms ease-out, transform 120ms ease-out !important;
+}
+
+@media (max-width: 900px) {
+  html.yt-minimal-home ytd-rich-grid-renderer #contents.ytd-rich-grid-renderer {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  html.yt-minimal-home ytd-rich-grid-renderer #contents.ytd-rich-grid-renderer {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    padding: 12px 12px 32px !important;
+  }
+}
+
+
+/* --- HOME: kill YouTube's own margins/padding, center a tidy grid --- */
+html.yt-minimal-home ytd-rich-grid-renderer {
+  --ytd-rich-grid-items-per-row: 3 !important;
+  --ytd-rich-grid-item-margin: 0px !important;
+  --ytd-rich-grid-gutter-margin: 0px !important;
+  --ytd-rich-grid-posts-per-row: 3 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 1280px !important;
+}
+
+html.yt-minimal-home ytd-rich-grid-renderer > #primary,
+html.yt-minimal-home ytd-rich-grid-renderer #primary.ytd-rich-grid-renderer {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+
+html.yt-minimal-home ytd-rich-grid-renderer #contents.ytd-rich-grid-renderer {
+  padding: 24px 16px 40px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  gap: 24px 16px !important;
+}
+
+html.yt-minimal-home ytd-rich-grid-renderer ytd-rich-item-renderer,
+html.yt-minimal-home ytd-rich-grid-renderer ytd-rich-item-renderer #content,
+html.yt-minimal-home ytd-rich-grid-renderer ytd-rich-item-renderer #dismissible {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+html.yt-minimal-home ytd-browse[page-subtype="home"],
+html.yt-minimal-home ytd-two-column-browse-results-renderer {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html.yt-minimal-home ytd-rich-item-renderer #details {
+  padding: 8px 0 0 !important;
+  margin: 0 !important;
+}
+
+html.yt-minimal-home ytd-rich-item-renderer yt-lockup-view-model,
+html.yt-minimal-home ytd-rich-item-renderer yt-lockup-metadata-view-model {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Hide everything on cards except thumbnail + title */
+html.yt-minimal-home ytd-rich-item-renderer ytd-channel-name,
+html.yt-minimal-home ytd-rich-item-renderer #byline-container,
+html.yt-minimal-home ytd-rich-item-renderer ytd-badge-supported-renderer,
+html.yt-minimal-home ytd-rich-item-renderer .badge,
+html.yt-minimal-home ytd-rich-item-renderer ytd-thumbnail-overlay-toggle-button-renderer,
+html.yt-minimal-home ytd-rich-item-renderer ytd-thumbnail-overlay-now-playing-renderer,
+html.yt-minimal-home ytd-rich-item-renderer ytd-thumbnail-overlay-resume-playback-renderer,
+html.yt-minimal-home ytd-rich-item-renderer ytd-thumbnail-overlay-hover-text-renderer,
+html.yt-minimal-home ytd-rich-item-renderer #mouseover-overlay,
+html.yt-minimal-home ytd-rich-item-renderer yt-thumbnail-overlay-badge-view-model,
+html.yt-minimal-home ytd-rich-item-renderer yt-collection-thumbnail-view-model,
+html.yt-minimal-home ytd-rich-item-renderer .yt-lockup-metadata-view-model-wiz__avatar,
+html.yt-minimal-home ytd-rich-item-renderer a.yt-lockup-metadata-view-model-wiz__avatar,
+html.yt-minimal-home ytd-rich-item-renderer .yt-lockup-metadata-view-model-wiz__metadata .yt-content-metadata-view-model-wiz,
+html.yt-minimal-home ytd-rich-item-renderer .yt-lockup-metadata-view-model-wiz__menu-button,
+html.yt-minimal-home ytd-rich-item-renderer yt-content-metadata-view-model,
+html.yt-minimal-home ytd-rich-item-renderer yt-avatar-shape,
+html.yt-minimal-home ytd-rich-item-renderer yt-decorated-avatar-view-model,
+html.yt-minimal-home ytd-rich-item-renderer ytd-menu-renderer,
+html.yt-minimal-home ytd-rich-item-renderer button-view-model {
+  display: none !important;
+}

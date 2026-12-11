@@ -1,12 +1,29 @@
 {
   "manifest_version": 3,
   "name": "YouTube Minimal Home",
-  "version": "1.0",
-  "description": "Limits YouTube Home to 6 videos and removes distractions from watch pages.",
+  "version": "1.1",
+  "description": "Minimal YouTube: 6 videos on Home, no channel links, Shorts as normal videos, clean watch and search pages.",
   "content_scripts": [
     {
       "matches": ["https://www.youtube.com/*"],
-      "js": ["content.js"],
+      "css": [
+        "styles/common.css",
+        "styles/home.css",
+        "styles/watch.css",
+        "styles/search.css"
+      ],
+      "js": [
+        "src/config.js",
+        "src/routing.js",
+        "src/channels.js",
+        "src/shorts.js",
+        "src/dom.js",
+        "src/page-state.js",
+        "src/navigation.js",
+        "src/guards.js",
+        "src/observer.js",
+        "src/main.js"
+      ],
       "run_at": "document_start"
     }
   ]
